@@ -1,0 +1,135 @@
+[gd_scene load_steps=9 format=3 uid="uid://cs57todlxjwv6"]
+
+[ext_resource type="Texture2D" uid="uid://bgi5rmk4lld51" path="res://StarSky01.png" id="1_yyygo"]
+[ext_resource type="PackedScene" uid="uid://dhg8pywo2266y" path="res://player_ship.tscn" id="2_yyygo"]
+[ext_resource type="PackedScene" uid="uid://dyh2xk70tnxpp" path="res://asteroid.tscn" id="4_io0k8"]
+[ext_resource type="Script" uid="uid://dc3von6ijarew" path="res://timer.gd" id="4_u8jvi"]
+[ext_resource type="Script" uid="uid://cg3cx5e8hbwxf" path="res://button.gd" id="5_u8jvi"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yyygo"]
+custom_solver_bias = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8jvi"]
+bg_color = Color(0.30692264, 0.3069227, 0.30692258, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3t11"]
+bg_color = Color(0.30692264, 0.3069227, 0.30692258, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Gameboard" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_yyygo")
+
+[node name="PlayerShip" parent="." instance=ExtResource("2_yyygo")]
+position = Vector2(230, 578)
+ship_speed = 400.0
+
+[node name="LimitLeft" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitLeft"]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_yyygo")
+
+[node name="LimitRight" type="StaticBody2D" parent="."]
+position = Vector2(480, 0)
+rotation = 3.1415927
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitRight"]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_yyygo")
+
+[node name="Asteroid" parent="." instance=ExtResource("4_io0k8")]
+position = Vector2(62, -103)
+fall_speed = 95.0
+
+[node name="Asteroid2" parent="." instance=ExtResource("4_io0k8")]
+position = Vector2(177, -44)
+fall_speed = 75.0
+
+[node name="Asteroid3" parent="." instance=ExtResource("4_io0k8")]
+position = Vector2(232, -147)
+
+[node name="Asteroid4" parent="." instance=ExtResource("4_io0k8")]
+position = Vector2(308, -71)
+fall_speed = 120.0
+
+[node name="Asteroid5" parent="." instance=ExtResource("4_io0k8")]
+position = Vector2(409, -225)
+fall_speed = 65.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Timer" type="Label" parent="CanvasLayer" node_paths=PackedStringArray("player")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -0.5
+offset_right = -0.5
+offset_bottom = 23.0
+grow_horizontal = 2
+horizontal_alignment = 1
+script = ExtResource("4_u8jvi")
+player = NodePath("../../PlayerShip")
+
+[node name="GameOver" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER"
+
+[node name="FinalTime" type="Label" parent="CanvasLayer"]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 33.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "asddadsasdasd"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = 76.0
+offset_right = 44.0
+offset_bottom = 107.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/hover = SubResource("StyleBoxFlat_u8jvi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_k3t11")
+text = "RETRY"
+script = ExtResource("5_u8jvi")
